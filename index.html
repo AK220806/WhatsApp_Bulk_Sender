@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WhatsApp Bulk Sender</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>📤 WhatsApp Bulk Sender</h2>
+    <p class="subtitle">Send messages automatically using Excel<br>Your Excel File should contain Phone Column</p>
+
+    <form id="messageForm">
+        <label>📄 Excel File (Phone column)</label>
+        <input type="file" name="excelFile" required>
+
+        <label>💬 Message</label>
+        <textarea name="message" placeholder="Type your message here..."></textarea>
+
+
+        <button type="submit">🚀 Send Messages</button>
+    </form>
+
+    <p id="status"></p>
+</div>
+
+<script>
+const form = document.getElementById("messageForm");
+const status = document.getElementById("status");
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    status.innerText = "⏳ Uploading & sending...";
+
+    const formData = new FormData(form);
+
+    try {
+        const res = await fetch("/upload", {
+            method: "POST",
+            body: formData
+        });
+
+        const text = await res.text();
+        status.innerText = text;
+    } catch (err) {
+        status.innerText = "❌ Server not responding";
+    }
+});
+</script>
+
+</body>
+</html>
